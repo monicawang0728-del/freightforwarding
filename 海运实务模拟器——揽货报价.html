@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>赛能科技首批出口订单 - 货代销售核心能力实训</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 粒子背景动画 */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ========== 第一页：封面页 ========== */
+        .page {
+            display: none;
+            min-height: 100vh;
+            animation: pageEnter 0.8s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes pageEnter {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cover-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            position: relative;
+        }
+
+        .cover-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .cover-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 50%, rgba(255, 107, 107, 0.1) 0%, transparent 50%);
+            animation: rotateBg 20s linear infinite;
+        }
+
+        @keyframes rotateBg {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 2;
+            padding: 60px 40px;
+        }
+
+        .cover-icon {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 40px;
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.4);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 20px 60px rgba(0, 212, 255, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 25px 80px rgba(0, 212, 255, 0.6); }
+        }
+
+        .cover-title {
+            font-size: 3.5em;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 30px rgba(0, 212, 255, 0.5); }
+            50% { text-shadow: 0 0 50px rgba(0, 212, 255, 0.8), 0 0 80px rgba(0, 212, 255, 0.4); }
+        }
+
+        .cover-subtitle {
+            font-size: 1.4em;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 40px;
+            line-height: 1.8;
+            max-width: 800px;
+        }
+
+        .cover-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            color: white;
+            border: none;
+            padding: 20px 60px;
+            font-size: 1.3em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.4);
+        }
+
+        .start-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 212, 255, 0.6);
+        }
+
+        /* 电池动画 */
+        .battery-animation {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .battery-cell {
+            width: 30px;
+            height: 60px;
+            border: 2px solid rgba(0, 212, 255, 0.5);
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .battery-cell::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0%;
+            background: linear-gradient(180deg, #00d4ff 0%, #00ff88 100%);
+            animation: charge 2s ease-in-out infinite;
+            animation-delay: calc(var(--delay) * 0.2s);
+        }
+
+        @keyframes charge {
+            0%, 100% { height: 20%; }
+            50% { height: 100%; }
+        }
+
+        /* ========== 第二页：企业信息与货物信息 ========== */
+        .info-page {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .info-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            animation: movePattern 20s linear infinite;
+        }
+
+        @keyframes movePattern {
+            from { background-position: 0 0; }
+            to { background-position: 60px 60px; }
+        }
+
+        .info-header h1 {
+            font-size: 2.5em;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 10px;
+        }
+
+        .info-header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .info-content {
+            padding: 40px;
+        }
+
+        /* 角色卡片 */
+        .role-card {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            box-shadow: 0 10px 40px rgba(255, 107, 107, 0.3);
+            animation: slideInLeft 0.8s ease;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .role-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            flex-shrink: 0;
+        }
+
+        .role-text h2 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .role-text p {
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        /* 信息卡片网格 */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            border-radius: 20px;
+            padding: 30px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease;
+            animation-fill-mode: both;
+        }
+
+        .info-card:nth-child(1) { animation-delay: 0.1s; }
+        .info-card:nth-child(2) { animation-delay: 0.2s; }
+        .info-card:nth-child(3) { animation-delay: 0.3s; }
+        .info-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            border-color: #00d4ff;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #00d4ff 0%, #0099cc 100%);
+        }
+
+        .info-card h3 {
+            font-size: 1.3em;
+            color: #1a1a2e;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card h3 .icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .info-item strong {
+            color: #555;
+            min-width: 90px;
+            font-weight: 600;
+        }
+
+        .info-item span {
+            color: #333;
+            flex: 1;
+        }
+
+        .danger-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-left: 10px;
+            animation: tagPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes tagPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* 特别强调区域 */
+        .highlight-section {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 30px;
+            border-left: 6px solid #f39c12;
+            animation: slideInRight 0.8s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .highlight-section h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3em;
+        }
+
+        .highlight-section p {
+            color: #856404;
+            line-height: 1.8;
+        }
+
+        .danger-alert {
+            background: linear-gradient(135deg, #ff6b6b 0%, #dc3545 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+            animation: alertPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes alertPulse {
+            0%, 100% { box-shadow: 0 5px 20px rgba(220, 53, 69, 0.3); }
+            50% { box-shadow: 0 10px 40px rgba(220, 53, 69, 0.5); }
+        }
+
+        /* ========== 导航 ========== */
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 0 0 20px 20px;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.5);
+        }
+
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .page-indicator {
+            display: flex;
+            gap: 10px;
+        }
+
+        .page-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .page-dot.active {
+            background: #00d4ff;
+            transform: scale(1.3);
+        }
+
+        /* ========== 任务页面（第三至四页） ========== */
+        .task-page {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .task-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 30px 40px;
+        }
+
+        .task-header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .task-header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .task-content {
+            padding: 30px;
+        }
+
+        .sub-task {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 5px solid #00d4ff;
+        }
+
+        .sub-task h3 {
+            color: #1a1a2e;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .sub-task h3 .num {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            margin-right: 10px;
+            font-size: 0.9em;
+        }
+
+        /* ========== 微信对话样式 ========== */
+	/* 微信群聊邀请提示 - 纯文字版本 */
+	.wechat-invite-text {
+    	text-align: center;
+    	margin: 15px 0;
+    	opacity: 0;
+    	animation: messageAppear 0.5s ease forwards;
+	}
+
+	.wechat-invite-text .line {
+    	color: #999;
+    	font-size: 12px;
+    	line-height: 1.8;
+	}
+
+	.wechat-invite-text .name {
+    	color: #576b95;
+	}
+
+        .wechat-chat {
+            background: #ededed;
+            border-radius: 15px;
+            padding: 20px;
+            max-height: 500px;
+            overflow-y: auto;
+            margin: 20px 0;
+        }
+
+        .chat-message {
+            display: flex;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: messageAppear 0.5s ease forwards;
+        }
+
+        @keyframes messageAppear {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chat-message.sent {
+            flex-direction: row-reverse;
+        }
+
+        .chat-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 10px;
+        }
+
+        .chat-message.received .chat-avatar {
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+        }
+
+        .chat-message.sent .chat-avatar {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+        }
+
+        .chat-bubble {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            position: relative;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .chat-message.received .chat-bubble {
+            background: white;
+            border-top-left-radius: 4px;
+        }
+
+        .chat-message.sent .chat-bubble {
+            background: #95ec69;
+            border-top-right-radius: 4px;
+        }
+
+        .chat-time {
+            text-align: center;
+            color: #999;
+            font-size: 0.8em;
+            margin: 15px 0;
+            opacity: 0;
+            animation: messageAppear 0.5s ease forwards;
+        }
+
+        /* 微信群聊邀请提示 - 纯文字版本 */
+        .wechat-invite-text {
+            text-align: center;
+            margin: 15px 0;
+            opacity: 0;
+            animation: messageAppear 0.5s ease forwards;
+        }
+
+        .wechat-invite-text .line {
+            color: #999;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .chat-bubble strong {
+            color: #1a1a2e;
+        }
+
+        /* 输入区域 */
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.5);
+        }
+
+        /* 反馈面板 */
+        .feedback-panel {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            animation: slideUp 0.5s ease;
+        }
+
+        .feedback-panel.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feedback-panel.correct {
+            border-left: 5px solid #28a745;
+        }
+
+        .feedback-panel.partial {
+            border-left: 5px solid #ffc107;
+        }
+
+        .feedback-panel.incorrect {
+            border-left: 5px solid #dc3545;
+        }
+
+        .feedback-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .feedback-icon {
+            font-size: 2em;
+        }
+
+        .feedback-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #1a1a2e;
+        }
+
+        .feedback-content {
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .feedback-content ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        /* 综合评估样式（新增，不修改原有） */
+        .comprehensive-feedback {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 30px;
+            color: white;
+        }
+        .comprehensive-feedback h3 {
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            border-left: 5px solid #00d4ff;
+            padding-left: 15px;
+        }
+        .ability-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .ability-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 18px;
+            backdrop-filter: blur(5px);
+        }
+        .ability-name {
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .ability-score {
+            color: #00d4ff;
+        }
+        .progress-bar {
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            margin: 12px 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00d4ff, #00ff88);
+            border-radius: 10px;
+            width: 0%;
+        }
+        .ability-desc {
+            font-size: 0.85em;
+            opacity: 0.9;
+            line-height: 1.4;
+        }
+        .overall-judgment {
+            background: rgba(0,212,255,0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .overall-judgment h4 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .cover-title {
+                font-size: 2em;
+            }
+
+            .cover-subtitle {
+                font-size: 1em;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .role-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-bar {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 粒子背景 -->
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <!-- ========== 第一页：封面 ========== -->
+        <div id="page1" class="page active">
+            <div class="cover-page">
+                <div class="cover-bg"></div>
+                <div class="cover-content">
+                    <div class="cover-icon">🔋</div>
+                    <h1 class="cover-title">赛能科技首批出口订单</h1>
+                    <p class="cover-subtitle">
+                        随着全球能源转型加速，锂离子电池作为核心储能组件，其跨境物流需求日益增长。<br>
+                        然而，电池作为第9类危险品的海运出口，涉及复杂的国际法规与严格的操作规范，对货运代理的专业性与可靠性提出了极高要求。
+                    </p>
+                    <div class="cover-badge">🎭 角色扮演：货运代理公司销售实习生</div>
+                    <br><br>
+                    <p class="cover-subtitle" style="font-size: 1.1em; margin-bottom: 30px;">
+                        假设你是讯达国际物流有限公司销售岗的实习生，<br>在师傅的指导下首次独立接待一位新客户。
+                    </p>
+                    <button class="start-btn" onclick="goToPage(2)">开始案例学习 →</button>
+                </div>
+                <div class="battery-animation">
+                    <div class="battery-cell" style="--delay: 1"></div>
+                    <div class="battery-cell" style="--delay: 2"></div>
+                    <div class="battery-cell" style="--delay: 3"></div>
+                    <div class="battery-cell" style="--delay: 4"></div>
+                    <div class="battery-cell" style="--delay: 5"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 第二页：企业信息与货物信息 ========== -->
+        <div id="page2" class="page">
+            <div class="info-page">
+                <div class="info-header">
+                    <h1>📋 客户信息与货物详情</h1>
+                    <p>全面了解客户背景和货物特性，为后续工作奠定基础</p>
+                </div>
+
+                <div class="info-content">
+                    <!-- 角色提示 -->
+                    <div class="role-card">
+                        <div class="role-icon">👤</div>
+                        <div class="role-text">
+                            <h2>你的身份</h2>
+                            <p>你是讯达国际物流有限公司的销售实习生，在师傅指导下首次独立接待新客户。你需要完成从揽货到单证审核的全流程工作。</p>
+                        </div>
+                    </div>
+
+                    <!-- 信息卡片 -->
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <h3><span class="icon">🏢</span> 公司概况</h3>
+                            <div class="info-item">
+                                <strong>公司名称：</strong>
+                                <span>宁波赛能科技有限公司</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>对接人：</strong>
+                                <span>物流部 张经理</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>企业背景：</strong>
+                                <span>成立3年的高新技术初创企业，专注于工商业储能锂离子电池模组的研发与生产。此票货物是公司首个自主出口的海外订单，客户高度重视此次运输的顺利与否，旨在建立可靠的出运记录与长期合作信誉。</span>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <h3><span class="icon">📦</span> 货物信息</h3>
+                            <div class="info-item">
+                                <strong>中文品名：</strong>
+                                <span>高压储能电池模组（锂离子电池）</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>英文品名：</strong>
+                                <span>LiFePO4 Battery</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>危险品分类：</strong>
+                                <span>9类危险品，UN3840 <span class="danger-tag">危险品</span></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>包装方式：</strong>
+                                <span>每个模组用防静电膜包裹后放入定制纸箱，纸箱放置在加固的木质托盘上</span>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <h3><span class="icon">📊</span> 货物数据</h3>
+                            <div class="info-item">
+                                <strong>总件数：</strong>
+                                <span>22个托盘</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>单托尺寸：</strong>
+                                <span>1.2m (L) × 1.0m (W) × 2.3m (H)</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>单托毛重：</strong>
+                                <span>820 KG</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>目的地：</strong>
+                                <span>西班牙，巴塞罗那港 (Port of Barcelona)</span>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <h3><span class="icon">📝</span> 贸易条款</h3>
+                            <div class="info-item">
+                                <strong>贸易条款：</strong>
+                                <span>FOB Ningbo</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>船期要求：</strong>
+                                <span>20天内</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>特殊要求：</strong>
+                                <span>货物用于配合欧洲项目方的现场安装测试</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 特别强调 -->
+                    <div class="highlight-section">
+                        <h3>⚠️ 特别强调</h3>
+                        <p>货物属<strong>危险品</strong>，必须全程符合国际海运及中国出口相关法规。此批货物用于配合欧洲项目方的现场安装测试，需尽力赶上<strong>20天后</strong>的目标船期。</p>
+                    </div>
+
+                    <div class="danger-alert">
+                        ⚠️ 危险品警示：锂离子电池属于第9类危险品，运输过程中必须严格遵守IMDG规则（国际海运危险货物规则）
+                    </div>
+                </div>
+
+                <!-- 导航 -->
+                <div class="nav-bar">
+                    <button class="nav-btn" onclick="goToPage(1)">← 上一页</button>
+                    <div class="page-indicator">
+                        <span class="page-dot"></span>
+                        <span class="page-dot active"></span>
+                        <span class="page-dot"></span>
+                        <span class="page-dot"></span>
+                    </div>
+                    <button class="nav-btn" onclick="goToPage(3)">下一页 →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 第三页：任务1 - 揽货阶段 ========== -->
+        <div id="page3" class="page">
+            <div class="task-page">
+                <div class="task-header">
+                    <h1>📍 任务1：揽货阶段</h1>
+                    <p>分析客户需求，规划运输路线，理解客户核心关切</p>
+                </div>
+
+                <div class="task-content">
+                    <!-- 微信对话动画 -->
+                    <div class="wechat-chat" id="chat1">
+                        <!-- 对话内容将通过JS动态添加 -->
+                    </div>
+
+                    <div class="sub-task">
+                        <h3><span class="num">1.1</span> 初步运输路线规划</h3>
+                        <p style="margin-bottom: 15px; color: #666;">基于你对客户需求的理解，应用你对各类运输方式、港口航线、船公司等国际物流的基础知识，为客户规划一个从宁波港到巴塞罗那港的初步运输路线方案。</p>
+
+                        <div class="input-group">
+                            <label>问题1：优先选择哪类运输方式？为什么？</label>
+                            <select id="transportMode">
+                                <option value="">请选择运输方式</option>
+                                <option value="air">空运</option>
+                                <option value="sea">海运</option>
+                                <option value="rail">铁路</option>
+                                <option value="road">公路</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>选择理由：</label>
+                            <textarea id="transportReason" rows="4" placeholder="请详细说明选择该运输方式的理由，考虑货物特性、时效要求、成本等因素..."></textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label>问题2：以海运为例，你会倾向于推荐哪一家运输公司（船公司）？为什么？</label>
+                            <input type="text" id="shippingCompany" placeholder="请输入船公司名称（如：马士基、中远海运等）">
+                        </div>
+                        <div class="input-group">
+                            <label>推荐理由：</label>
+                            <textarea id="companyReason" rows="4" placeholder="请说明推荐该船公司的理由，考虑航线覆盖、船期稳定性、危险品运输经验、服务质量等..."></textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label>问题3：除了起运港和目的港，在路线规划中你还需提醒客户或自己后续重点关注什么？</label>
+                            <textarea id="routeFocus" rows="4" placeholder="请列出需要重点关注的事项，如：中转港、运输时间、港口作业效率、危险品特殊要求等..."></textarea>
+                        </div>
+
+                        <button class="submit-btn" onclick="submitTask1Part1()">提交答案</button>
+                    </div>
+
+                    <div class="sub-task">
+                        <h3><span class="num">1.2</span> 客户核心需求分析</h3>
+                        <p style="margin-bottom: 15px; color: #666;">基于"客户信息"和"货物信息"，请你化身为客户的合作伙伴，分析宁波赛能科技公司在此次运输中可能最关注的核心需求。</p>
+
+                        <div class="input-group">
+                            <label>问题：作为一家初创公司的首单出口，他们最大的担忧是什么？货物本身有何特殊性？他们选择货代最看重什么？</label>
+                            <textarea id="clientConcern" rows="6" placeholder="请从以下角度分析：1）初创公司的担忧；2）货物特殊性带来的挑战；3）选择货代的关键决策因素..."></textarea>
+                        </div>
+
+                        <button class="submit-btn" onclick="submitTask1Part2()">提交分析</button>
+                    </div>
+
+                    <div id="feedback1" class="feedback-panel"></div>
+                </div>
+
+                <!-- 导航 -->
+                <div class="nav-bar">
+                    <button class="nav-btn" onclick="goToPage(2)">← 上一页</button>
+                    <div class="page-indicator">
+                        <span class="page-dot"></span>
+                        <span class="page-dot"></span>
+                        <span class="page-dot active"></span>
+                        <span class="page-dot"></span>
+                    </div>
+                    <button class="nav-btn" onclick="goToPage(4)">下一页 →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 第四页：任务2 - 报价阶段 ========== -->
+        <div id="page4" class="page">
+            <div class="task-page">
+                <div class="task-header">
+                    <h1>💰 任务2：报价阶段</h1>
+                    <p>集装箱配载计算，制定合理的运输报价</p>
+                </div>
+
+                <div class="task-content">
+                    <!-- 微信对话动画 -->
+                    <div class="wechat-chat" id="chat2">
+                        <!-- 对话内容将通过JS动态添加 -->
+                    </div>
+
+                    <div class="sub-task">
+                        <h3><span class="num">2.1</span> 集装箱配载计算</h3>
+                        <p style="margin-bottom: 15px; color: #666;">请根据客户提供的货物数据，完成以下计算与分析。</p>
+
+                        <div class="info-card" style="margin-bottom: 20px;">
+                            <h3>📊 货物基础数据</h3>
+                            <div class="info-item">
+                                <strong>单托尺寸：</strong>
+                                <span>1.2m × 1.0m × 2.3m = 2.76 CBM</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>单托重量：</strong>
+                                <span>820 KG</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>托盘数量：</strong>
+                                <span>22个</span>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>计算1：货物总体积（CBM）：</label>
+                            <input type="number" id="totalVolume" placeholder="请输入计算结果">
+                        </div>
+                        <div class="input-group">
+                            <label>总毛重（KG）：</label>
+                            <input type="number" id="totalWeight" placeholder="请输入计算结果">
+                        </div>
+
+                        <div class="input-group">
+                            <label>计算2：判断货物属性：</label>
+                            <select id="cargoType">
+                                <option value="">请选择货物类型</option>
+                                <option value="heavy">重货</option>
+                                <option value="light">轻货</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>判断依据：</label>
+                            <textarea id="cargoTypeReason" rows="3" placeholder="请说明你的判断依据..."></textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label>计算3：推荐箱型（提示：容积利用率通常按85%计算）：</label>
+                            <select id="containerType">
+                                <option value="">请选择箱型</option>
+                                <option value="20gp">20GP（20英尺普通箱）</option>
+                                <option value="40hq">40HQ（40英尺高柜）</option>
+                                <option value="40gp">40GP（40英尺普通箱）</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>所需箱量：</label>
+                            <input type="number" id="containerCount" placeholder="请输入所需箱量">
+                        </div>
+                        <div class="input-group">
+                            <label>推荐理由：</label>
+                            <textarea id="containerReason" rows="4" placeholder="请详细说明推荐该箱型的理由，考虑容积利用率、载重利用率、成本效益等..."></textarea>
+                        </div>
+
+                        <button class="submit-btn" onclick="submitTask2Part1()">提交计算结果</button>
+                    </div>
+
+                    <div class="sub-task">
+                        <h3><span class="num">2.2</span> 海运报价</h3>
+                        <p style="margin-bottom: 15px; color: #666;">参考公司内部运价表，结合之前所学的报价技巧，为客户进行报价（客户的出单方式为电放）</p>
+
+                        <div class="info-card" style="margin-bottom: 20px;">
+                            <h3>参考运价（CNNBO→ESBAR）</h3>
+                            <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                                <tr style="background: #1a1a2e; color: white;">
+                                    <th style="padding: 12px; text-align: left;">箱型</th>
+                                    <th style="padding: 12px; text-align: left;">Basic Ocean Freight（USD）</th>
+                                    <th style="padding: 12px; text-align: left;">Telex Release Fee（CNY）</th>
+ 				    <th style="padding: 12px; text-align: left;">Booking Fee（CNY）</th>
+				    <th style="padding: 12px; text-align: left;">Documentation Fee Origin（CNY）</th>
+                                    <th style="padding: 12px; text-align: left;">Terminal Handling Charges（CNY）</th> 
+				    <th style="padding: 12px; text-align: left;">DGC service（CNY）</th>
+				    <th style="padding: 12px; text-align: left;">No show Fee（USD）</th>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 12px; border-bottom: 1px solid #e0e0e0;">20GP</td>
+                                    <td style="padding: 12px; border-bottom: 1px solid #e0e0e0;">2,850</td>
+                                    <td style="padding: 12px; border-bottom: 1px solid #e0e0e0;">400</td>
+     				    <td style="padding: 12px; border-bottom: 1px solid #e0e0e0;">240</td>
+				    <td style="padding: 12px; border-bottom: 1px solid #e0e0e0;">450</td>
+                                    <td style="padding: 12px; border-bottom: 1px solid #e0e0e0;">856</td>
+				    <td style="padding: 12px; border-bottom: 1px solid #e0e0e0;">500</td>
+				    <td style="padding: 12px; border-bottom: 1px solid #e0e0e0;">240</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 12px; border-bottom: 1px solid #e0e0e0;">40HQ</td>
+                                    <td style="padding: 12px; border-bottom: 1px solid #e0e0e0;">3,390</td>
+                                    <td style="padding: 12px; border-bottom: 1px solid #e0e0e0;">400</td>
+  				    <td style="padding: 12px; border-bottom: 1px solid #e0e0e0;">370</td>
+				    <td style="padding: 12px; border-bottom: 1px solid #e0e0e0;">450</td>
+                                    <td style="padding: 12px; border-bottom: 1px solid #e0e0e0;">856</td>
+				    <td style="padding: 12px; border-bottom: 1px solid #e0e0e0;">500</td>
+				    <td style="padding: 12px; border-bottom: 1px solid #e0e0e0;">240</td>
+                                </tr>
+                             </table>
+			<p style="margin-bottom: 15px; color: #666;"> ETD：9 Jun 2026  ETA:18 Jul 2026 CY/CY  Free time days: 25 Days  </p>
+                        </div>
+
+                        <div class="input-group">
+                            <label>人民币费用：</label>
+                            <input type="number" id="baseFreight" placeholder="请输入计算结果">
+                        </div>
+                        <div class="input-group">
+                            <label>美金费用：</label>
+                            <input type="number" id="totalFreight" placeholder="请输入计算结果">
+                        </div>
+                        <div class="input-group">
+                            <label>总运费（CNY，按汇率7.2计算）：</label>
+                            <input type="number" id="totalFreightCNY" placeholder="请输入计算结果">
+                        </div>
+                        <div class="input-group">
+                            <label>报价要素：</label>
+                            <textarea id="quoteExplanation" rows="5" placeholder="请撰写给客户的报价要素有哪些，完成后将最终发给张经理的报价信息上传至学习通"></textarea>
+                        </div>
+
+                        <button class="submit-btn" onclick="submitTask2Part2()">提交报价</button>
+                    </div>
+
+                    <div id="feedback2" class="feedback-panel"></div>
+                    
+                    <!-- 销售岗位综合评估区域（新增，不修改原有结构） -->
+                    <div id="comprehensiveFeedback" style="display: none;" class="comprehensive-feedback"></div>
+                </div>
+
+                <!-- 导航 -->
+                <div class="nav-bar">
+                    <button class="nav-btn" onclick="goToPage(3)">← 上一页</button>
+                    <div class="page-indicator">
+                        <span class="page-dot"></span>
+                        <span class="page-dot"></span>
+                        <span class="page-dot"></span>
+                        <span class="page-dot active"></span>
+                    </div>
+                    <button class="nav-btn" onclick="goToPage(1)">返回首页 →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 创建粒子背景
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // 页面切换
+        function goToPage(pageNum) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + pageNum).classList.add('active');
+            window.scrollTo(0, 0);
+
+            // 触发微信对话动画
+            if (pageNum >= 3) {
+                startChatAnimation(pageNum - 2);
+            }
+        }
+
+        // 微信对话数据（仅保留1和2，完全原样）
+        const chatData = {
+            1: [
+                { type: 'time', text: '今天 09:00' },
+                { type: 'received', name: '张经理-宁波赛能科技', text: '你好，我是宁波赛能科技的物流部张经理。' },
+                { type: 'sent', name: '你', text: '您好张经理！我是迅达国际物流的销售小王。您发来的锂电池模组出运需求我已收到。再次公司贵司拿下首个海外大单！' },
+                { type: 'received', name: '张经理-宁波赛能科技', text: '是的，这是我们公司里程碑式的订单。所以每个环节都不能出错，尤其是物流！' },
+                { type: 'sent', name: '你', text: '理解理解，我们内部讨论一下，下午同步您一个初步的物流方案，包括运输方式、路线、基于货物本身特殊性特别值得注意的点等。' },
+                { type: 'received', name: '张经理-宁波赛能科技', text: '好的，感谢。' },
+            ],
+            2: [
+                { type: 'time', text: '今天 10:30' },
+                { type: 'sent', name: '你', text: '张经理，为保障时效和减少风险，我们建议您走宁波直达巴塞罗那的海运。目前看MSK在该航线上船期比较稳定，DGC操作规范，也不容易甩箱.' },
+                { type: 'sent', name: '你', text: '而且我们公司MSK的一级代理，有SPOT价格，对价格和舱位都比较有自信的。' },
+                { type: 'received', name: '张经理-宁波赛能科技', text: '好呀。我们第一次走这么大的货。麻烦你帮我们算一下这些货需要多少箱型箱量，再给我报个价。' },
+                { type: 'sent', name: '你', text: '没问题滴' },
+            ]
+        };
+
+        // 微信对话动画
+        function startChatAnimation(chatId) {
+            const chatContainer = document.getElementById('chat' + chatId);
+            if (!chatContainer) return;
+
+            chatContainer.innerHTML = '';
+            const messages = chatData[chatId] || [];
+
+            messages.forEach((msg, index) => {
+                setTimeout(() => {
+                    const msgEl = document.createElement('div');
+
+                    if (msg.type === 'time') {
+                        msgEl.className = 'chat-time';
+                        msgEl.textContent = msg.text;
+                    } else if (msg.type === 'invite') {
+                        msgEl.className = 'wechat-invite-text';
+                        const inviterFull = msg.inviterCompany ? `"${msg.inviter}-${msg.inviterCompany}"` : `"${msg.inviter}"`;
+                        const newMemberFull = msg.newMemberCompany ? `"${msg.newMember}-${msg.newMemberCompany}"` : `"${msg.newMember}"`;
+                        msgEl.innerHTML = `
+                            <div class="line">${inviterFull}邀请${newMemberFull}加入群聊</div>
+                            <div class="line">${newMemberFull}与群里其他人都不是朋友关系，请注意隐私</div>
+                        `;
+                    } else {
+                        msgEl.className = 'chat-message ' + msg.type;
+                        msgEl.innerHTML = `
+                            <div class="chat-avatar">${msg.type === 'received' ? '👤' : '🧑‍💼'}</div>
+                            <div class="chat-bubble"><strong>${msg.name}：</strong>${msg.text}</div>
+                        `;
+                    }
+
+                    chatContainer.appendChild(msgEl);
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+                }, index * 800);
+            });
+        }
+
+        // 任务提交反馈函数（原样保留）
+        function showFeedback(taskId, type, title, content, score = 0) {
+            const feedback = document.getElementById('feedback' + taskId);
+            feedback.className = 'feedback-panel active ' + type;
+            feedback.innerHTML = `
+                <div class="feedback-header">
+                    <div class="feedback-icon">${type === 'correct' ? '✅' : type === 'partial' ? '⚠️' : '❌'}</div>
+                    <div class="feedback-title">${title}</div>
+                </div>
+                ${score > 0 ? `<div style="background: linear-gradient(135deg, #00d4ff, #0099cc); color: white; padding: 10px 20px; border-radius: 10px; display: inline-block; margin-bottom: 15px;">得分：${score} / 100</div>` : ''}
+                <div class="feedback-content">${content}</div>
+            `;
+            feedback.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ================= 以下为原有任务提交函数（未做任何修改，仅保留） =================
+        // 任务1.1提交
+        function submitTask1Part1() {
+            const transportMode = document.getElementById('transportMode').value;
+            const transportReason = document.getElementById('transportReason').value;
+            const shippingCompany = document.getElementById('shippingCompany').value;
+            const companyReason = document.getElementById('companyReason').value;
+            const routeFocus = document.getElementById('routeFocus').value;
+
+            let score = 0;
+            let feedback = '';
+            let type = 'incorrect';
+
+            if (transportMode === 'sea' && transportReason.length > 20) {
+                score += 30;
+                feedback += '<p>✅ 运输方式选择正确！海运是最适合锂离子电池大批量出口的方式。</p>';
+            } else {
+                feedback += '<p>❌ 运输方式选择不当。请考虑货物的体积、重量、价值和时效要求。</p>';
+            }
+
+            if (shippingCompany.length > 2 && companyReason.length > 20) {
+                score += 35;
+                feedback += '<p>✅ 船公司选择合理，考虑了危险品运输经验等因素。</p>';
+            } else {
+                score += 10;
+                feedback += '<p>⚠️ 船公司推荐需要更具体的理由。</p>';
+            }
+
+            if (routeFocus.length > 30) {
+                score += 35;
+                feedback += '<p>✅ 路线规划考虑全面，能识别关键节点。</p>';
+            } else {
+                score += 15;
+                feedback += '<p>⚠️ 路线规划关注点还可以更全面。</p>';
+            }
+
+            type = score >= 80 ? 'correct' : score >= 50 ? 'partial' : 'incorrect';
+            showFeedback(1, type, score >= 80 ? '优秀！' : '需要改进', feedback, score);
+        }
+
+        // 任务1.2提交
+        function submitTask1Part2() {
+            const clientConcern = document.getElementById('clientConcern').value;
+            const keywords = ['初创', '首单', '信誉', '危险品', '安全', '时效', '专业'];
+            let hitCount = keywords.filter(k => clientConcern.includes(k)).length;
+
+            let score = hitCount >= 4 ? 100 : hitCount >= 2 ? 70 : 40;
+            let type = score >= 80 ? 'correct' : score >= 50 ? 'partial' : 'incorrect';
+            let feedback = score >= 80
+                ? '<p>✅ 客户需求分析非常到位！准确识别了客户的核心关切。</p><ul><li>初创公司首单：高度关注货物安全和运输可靠性</li><li>危险品特殊性：需要专业的危险品处理能力</li><li>选择货代标准：最看重专业能力和风险控制</li></ul>'
+                : '<p>⚠️ 需要从企业背景、货物特性、服务期望三个维度系统分析客户需求。</p>';
+
+            showFeedback(1, type, score >= 80 ? '优秀！' : '需要改进', feedback, score);
+        }
+
+        // 任务2.1提交
+        function submitTask2Part1() {
+            const totalVolume = parseFloat(document.getElementById('totalVolume').value);
+            const totalWeight = parseFloat(document.getElementById('totalWeight').value);
+            const cargoType = document.getElementById('cargoType').value;
+            const containerType = document.getElementById('containerType').value;
+            const containerCount = parseInt(document.getElementById('containerCount').value);
+
+            let score = 0;
+            let feedback = '';
+
+            if (Math.abs(totalVolume - 60.72) < 1 && Math.abs(totalWeight - 18040) < 100) {
+                score += 25;
+                feedback += '<p>✅ 货物总体积和总毛重计算正确！</p>';
+            } else {
+                feedback += '<p>❌ 计算有误。总体积 = 2.76 × 22 = 60.72 CBM，总毛重 = 820 × 22 = 18,040 KG</p>';
+            }
+
+            if (cargoType === 'light') {
+                score += 25;
+                feedback += '<p>✅ 货物类型判断正确！密度297KG/CBM属于轻货。</p>';
+            } else {
+                feedback += '<p>❌ 货物类型判断错误。</p>';
+            }
+
+            if (containerType === '40hq' && containerCount === 1) {
+                score += 50;
+                feedback += '<p>✅ 箱型选择正确！1个40HQ是最优方案。</p>';
+            } else {
+                score += 20;
+                feedback += '<p>⚠️ 建议重新考虑箱型选择。轻货应优先考虑容积，容积能满足的情况下考虑运价。</p>';
+            }
+
+            const type = score >= 80 ? 'correct' : score >= 50 ? 'partial' : 'incorrect';
+            showFeedback(2, type, score >= 80 ? '优秀！' : '需要改进', feedback, score);
+        }
+
+        // 任务2.2提交（在原逻辑基础上，增加综合评估反馈，不修改原有反馈任何内容）
+        function submitTask2Part2() {
+            // === 原有报价评分逻辑（完全不变）===
+            let base = parseFloat(document.getElementById('baseFreight').value);
+            let usd = parseFloat(document.getElementById('totalFreight').value);
+            let cny = parseFloat(document.getElementById('totalFreightCNY').value);
+            let explanation = document.getElementById('quoteExplanation').value || '';
+            
+            let scoreNum = 0;
+            if (Math.abs(base - 2576) < 10) scoreNum += 20;
+            if (Math.abs(usd - 3390) < 10) scoreNum += 20;
+            if (Math.abs(cny - 26984) < 200) scoreNum += 20;
+            
+            let textLow = explanation.toLowerCase();
+            let keywords = [
+                { word: '船公司', pts: 4 }, { word: '起运港', pts: 4 }, { word: '目的港', pts: 4 },
+                { word: '运费', pts: 4 }, { word: 'etd', pts: 3 }, { word: 'eta', pts: 3 }, 
+                { word: 'cy/cy', pts: 3 }, { word: 'local', pts: 4 }, { word: '亏舱费', pts: 3 },
+                { word: 'freetime', pts: 3 }, { word: '航程', pts: 2 }, { word: '有效期', pts: 3 }
+            ];
+            let explanationScore = 0;
+            let matchedHints = [];
+            for (let kw of keywords) {
+                if (textLow.includes(kw.word)) {
+                    explanationScore += kw.pts;
+                    matchedHints.push(kw.word);
+                }
+            }
+            if (textLow.includes('local') && (textLow.includes('thc') || textLow.includes('doc'))) explanationScore += 2;
+            explanationScore = Math.min(explanationScore, 40);
+            
+            let totalQuoteScore = scoreNum + explanationScore;
+            let type = totalQuoteScore >= 80 ? 'correct' : (totalQuoteScore >= 60 ? 'partial' : 'incorrect');
+            
+            let feedbackHtml = `<p><strong>📊 数值部分得分: ${scoreNum}/60</strong><br>
+                (正确答案：本地费:电放400+订舱370+文件450+码头操作费856+危险品500=CNY2576，海运费3390USD，总CNY≈26984)</p>`;
+            feedbackHtml += `<p><strong>💬 报价说明得分: ${explanationScore}/40</strong><br>
+                匹配关键词: ${matchedHints.length > 0 ? matchedHints.join(', ') : '无'}</p>`;
+            showFeedback(2, type, `报价评估 - 总分 ${totalQuoteScore}`, feedbackHtml, totalQuoteScore);
+            
+            // === 新增：货代销售岗位综合能力评估（基于用户填写的全部答案，独立评分，不影响原有反馈）===
+            // 1. 路线规划能力 (基于1.1的输入)
+            let routeScore = 0;
+            const mode = document.getElementById('transportMode').value;
+            const carrier = document.getElementById('shippingCompany').value;
+            const focus = document.getElementById('routeFocus').value;
+            if (mode === 'sea') routeScore += 40;
+            if (carrier.toLowerCase().includes('msk') || carrier.toLowerCase().includes('马士基')) routeScore += 30;
+            else if (carrier.length > 0) routeScore += 10;
+            if (focus.length > 20) routeScore += 30;
+            routeScore = Math.min(routeScore, 100);
+            
+            // 2. 客户需求分析能力 (基于1.2的输入)
+            let needScore = 0;
+            const concern = document.getElementById('clientConcern').value;
+            const needKeywords = ['初创', '首单', '信誉', '危险品', '安全', '专业', '可靠'];
+            let needHit = needKeywords.filter(k => concern.includes(k)).length;
+            needScore = needHit >= 5 ? 100 : (needHit >= 3 ? 70 : 40);
+            
+            // 3. 配载计算能力 (基于2.1的输入)
+            let stowScore = 0;
+            const vol = parseFloat(document.getElementById('totalVolume').value);
+            const wt = parseFloat(document.getElementById('totalWeight').value);
+            const cargo = document.getElementById('cargoType').value;
+            const box = document.getElementById('containerType').value;
+            const cnt = parseInt(document.getElementById('containerCount').value);
+            if (Math.abs(vol - 60.72) < 1 && Math.abs(wt - 18040) < 100) stowScore += 30;
+            if (cargo === 'light') stowScore += 30;
+            if (box === '40hq' && cnt === 1) stowScore += 40;
+            stowScore = Math.min(stowScore, 100);
+            
+            // 4. 报价能力 (即刚才计算的总分 totalQuoteScore)
+            const quoteScore = totalQuoteScore;
+            
+            // 综合总分
+            const overall = (routeScore + needScore + stowScore + quoteScore) / 4;
+            let overallGrade = '';
+            if (overall >= 85) overallGrade = '优秀 (卓越的销售顾问)';
+            else if (overall >= 70) overallGrade = '良好 (具备专业销售素养)';
+            else if (overall >= 60) overallGrade = '合格 (可进一步提升)';
+            else overallGrade = '待加强 (建议重新学习关键模块)';
+            
+            // 生成综合评估HTML
+            const compHtml = `
+                <h3>📊 货代销售岗位综合能力评估报告</h3>
+                <div class="ability-grid">
+                    <div class="ability-card">
+                        <div class="ability-name"><span>路线规划能力</span><span class="ability-score">${routeScore}分</span></div>
+                        <div class="progress-bar"><div class="progress-fill" style="width: ${routeScore}%;"></div></div>
+                        <div class="ability-desc">评估是否正确选择海运、推荐MSK/马士基等优质船公司，以及是否识别出危险品申报、中转港等关键关注点。</div>
+                    </div>
+                    <div class="ability-card">
+                        <div class="ability-name"><span>客户需求分析</span><span class="ability-score">${needScore}分</span></div>
+                        <div class="progress-bar"><div class="progress-fill" style="width: ${needScore}%;"></div></div>
+                        <div class="ability-desc">是否从初创公司首单风险、锂电池危险品特殊性、选择货代最看重的专业与信誉维度进行深入分析。</div>
+                    </div>
+                    <div class="ability-card">
+                        <div class="ability-name"><span>配载计算能力</span><span class="ability-score">${stowScore}分</span></div>
+                        <div class="progress-bar"><div class="progress-fill" style="width: ${stowScore}%;"></div></div>
+                        <div class="ability-desc">体积/重量计算准确性、货物属性判断、箱型箱量优化逻辑，以及利用率概念。</div>
+                    </div>
+                    <div class="ability-card">
+                        <div class="ability-name"><span>报价专业能力</span><span class="ability-score">${quoteScore}分</span></div>
+                        <div class="progress-bar"><div class="progress-fill" style="width: ${quoteScore}%;"></div></div>
+                        <div class="ability-desc">费用构成（本地费、海运费）计算准确度，报价要素完整性（船公司、航程、Local明细、附加费等）。</div>
+                    </div>
+                </div>
+                <div class="overall-judgment">
+                    <h4>🏆 综合判断</h4>
+                    <p>总分：${overall.toFixed(1)}分 | ${overallGrade}</p>
+                    <p style="margin-top:12px;">${overall >= 70 ? '恭喜！你已具备独立服务危险品客户的销售能力。' : '请在薄弱环节对照参考答案强化学习，再试一次！'}</p>
+                    <p style="font-size:0.9rem; margin-top:10px;">💡 提示：优秀销售不仅计算准确，更要懂得用专业报价要素赢得客户信任。</p>
+                </div>
+            `;
+            const compDiv = document.getElementById('comprehensiveFeedback');
+            compDiv.innerHTML = compHtml;
+            compDiv.style.display = 'block';
+            compDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
